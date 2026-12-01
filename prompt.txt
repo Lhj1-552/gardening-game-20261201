@@ -1,0 +1,11 @@
+Build "Sage & Sprout", an original 2D gardening game for the make.fun bounty "Make the best gardening game" (best-gardening-game-20261201-2200).
+
+A complete gardening game in plain static files under game/, Canvas 2D, no network, no localStorage, no WebGL, no external files, original art drawn in code and synthesised WebAudio sounds only. Keyboard + mouse.
+
+Gameplay: 24 garden beds. Hoe grass into tilled soil, plant seeds, water them (a crop only grows on a watered day; moisture lasts two days), harvest when ripe, sell at the stall, buy more seeds. Four crops on different schedules: radish (2 days), tomato (4), sunmelon (5), pumpkin (6). Three seasons of 14 days (Spring/Summer/Autumn) with a calendar on screen; each season has a star crop that sells double (tomato / sunmelon / pumpkin). Compost speeds growth; weeds and aphids appear overnight; rain sometimes waters every bed. Season-end bonus per crop harvested; final score after Autumn.
+
+HUD: coins, season calendar with day pips, seed inventory, harvest inventory, market, garden log, selected tool. The watering can is drawn in hand at the cursor with droplets when watering. Controls: mouse to select tools/seeds and click beds; 1-4 select tools; Space/Enter ends the day; R restart; M mute; P pause; C compost.
+
+Deterministic seeded RNG; ?seed=N replays the same garden. ?shot=start|play|water|end&seed=1 stages screenshot scenes through the real game rules (title; mid-season garden with beds at several growth stages; watering can in hand with droplets; season-end summary with harvest totals).
+
+Structure, one job per file: game/index.html, game/styles.css, game/src/config.js (crops, tuning, palette), game/src/rng.js, game/src/audio.js, game/src/input.js, game/src/world.js (beds, crops, water/soil, seasons, economy), game/src/render.js (canvas + HUD), game/src/shots.js (staged scenes), game/src/main.js (boot + loop). main.ts copies game/ and screenshots/ to /output and writes dossier.json with buildDossier; never delete the output directory itself. 4 screenshots 1280x720 in screenshots/, first by name is the cover.
